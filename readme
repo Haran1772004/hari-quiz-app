@@ -1,0 +1,186 @@
+Hari Quiz Application Backend
+
+Project Overview
+
+The Hari Quiz Application is a robust backend service developed using Spring Boot 3 and Java 23 to manage a dynamic quiz system. This application provides RESTful APIs for creating, managing, and retrieving quiz questions, as well as assembling quizzes for users.
+
+Key Features
+
+Question Bank Management: Add, retrieve, and filter quiz questions.
+
+Relational Database: Persistent storage using MySQL and Spring Data JPA/Hibernate.
+
+RESTful API: Clear, standards-compliant endpoints for easy integration with a frontend application.
+
+🛠️ Technology Stack
+
+Component
+
+Technology
+
+Version
+
+Backend Framework
+
+Spring Boot
+
+3.2.5
+
+Language
+
+Java Development Kit (JDK)
+
+23
+
+Build Tool
+
+Maven
+
+(Latest)
+
+Database
+
+MySQL
+
+(Any recent version)
+
+ORM
+
+Spring Data JPA / Hibernate
+
+6.4.4.Final
+
+Connection Pool
+
+HikariCP
+
+5.0.1
+
+⚙️ Prerequisites
+
+Before running the application, ensure you have the following installed and configured:
+
+Java 23 (JDK): Required to compile and run the Spring Boot application.
+
+Maven: Required to manage dependencies and build the project.
+
+MySQL Server: A running instance of a MySQL database.
+
+Database Configuration: You must create the quizdb database and a corresponding user.
+
+Database Setup (MySQL)
+
+You need to execute the following SQL commands on your MySQL server to set up the database and user that the Spring Boot application will use for connecting:
+
+-- 1. Create the database
+CREATE DATABASE quizdb;
+
+-- 2. Create the user (replace 'your_actual_password_here' with your chosen password)
+CREATE USER 'quizuser'@'localhost' IDENTIFIED BY 'your_actual_password_here';
+
+-- 3. Grant privileges to the new user
+GRANT ALL PRIVILEGES ON quizdb.* TO 'quizuser'@'localhost';
+
+-- 4. Apply changes
+FLUSH PRIVILEGES;
+
+
+🚀 Getting Started
+
+1. Configuration
+
+Update the database connection details in your src/main/resources/application.properties file to match your local setup:
+
+# application.properties (example)
+spring.application.name=hari-quiz-app
+spring.datasource.url=jdbc:mysql://localhost:3306/quizdb
+spring.datasource.username=quizuser
+spring.datasource.password=your_actual_password_here
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=true
+
+
+Note: The spring.jpa.hibernate.ddl-auto=update setting will automatically create the question and quiz tables when the application starts.
+
+2. Run the Application
+
+You can run the application using Maven from your project's root directory:
+
+# Build the project (if necessary)
+mvn clean install
+
+# Run the application
+mvn spring-boot:run
+
+
+The application will start on port 8080.
+
+🧪 API Endpoints (Question Controller)
+
+The base URL for the application is http://localhost:8080.
+
+1. Add a New Question
+
+Method
+
+Endpoint
+
+Description
+
+POST
+
+/question/add
+
+Creates and saves a new question to the database.
+
+Request Body Example (JSON):
+
+{
+    "questionTitle": "What is the capital of France?",
+    "category": "Geography",
+    "difficultyLevel": "Easy",
+    "option1": "Berlin",
+    "option2": "Paris",
+    "option3": "Madrid",
+    "option4": "Rome",
+    "correctAnswer": "Paris"
+}
+
+
+2. Retrieve All Questions
+
+Method
+
+Endpoint
+
+Description
+
+GET
+
+/question/allQuestions
+
+Returns a list of all questions stored in the database.
+
+3. Retrieve Questions by Category
+
+Method
+
+Endpoint
+
+Description
+
+GET
+
+/question/category/{category}
+
+Returns questions filtered by the specified category name (e.g., Java/Spring).
+
+💡 Future Development
+
+Potential next steps for this project include:
+
+Implementing the Quiz Controller to allow users to start and submit quizzes.
+
+Adding endpoints for deleting and updating questions.
+
+Implementing proper validation and global exception handling.
